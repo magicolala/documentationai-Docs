@@ -1,0 +1,139 @@
+---
+title: Core Features
+description: Discover the essential tools in Cédric Oloa for documentation organization and management.
+---
+
+## Overview
+
+Cédric Oloa provides powerful features to streamline your documentation projects. You organize content hierarchically, collaborate seamlessly with teams, search efficiently, and customize your space to match your brand. These tools help you maintain a professional documentation hub without complexity.
+
+<Columns cols={2}>
+  <Card title="Document Structuring" icon="layers" href="#document-structuring">
+    Build nested pages and sections effortlessly.
+  </Card>
+  <Card title="Collaboration Workflows" icon="users" href="#collaboration-workflows">
+    Invite team members and manage reviews.
+  </Card>
+  <Card title="Search and Filtering" icon="search" href="#search-filtering">
+    Find content quickly across your docs.
+  </Card>
+  <Card title="Customization Options" icon="palette" href="#customization-options">
+    Tailor themes, colors, and layouts.
+  </Card>
+</Columns>
+
+## Document Structuring
+
+Create a clear hierarchy in your documentation using nested pages and frontmatter. You define page titles, descriptions, and metadata at the top of each `.mdx` file.
+
+<Steps>
+  <Step title="Add Frontmatter" icon="file-text">
+    Start every page with YAML frontmatter.
+
+````yaml
+---
+title: My Page
+description: Page summary here.
+---
+````
+
+  </Step>
+  <Step title="Nest Pages" icon="folder">
+    Organize into folders for automatic sidebar navigation.
+
+    ```
+    docs/
+    ├── introduction.mdx
+    └── guides/
+        └── advanced.mdx
+    ```
+  </Step>
+  <Step title="Use Headings" icon="heading">
+    Maintain structure with H2 for sections and H3 for subsections.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent heading levels to ensure proper navigation rendering.
+</Callout>
+
+## Collaboration Workflows
+
+Manage team access and contributions with built-in workflows. You invite users, assign roles, and track changes.
+
+<Tabs>
+  <Tab title="Invite Collaborators" icon="user-plus">
+    Share your space via email invites.
+
+    <CodeGroup tabs="CLI,Web">
+    ````bash
+    cedric invite user@example.com --role=editor
+    ````
+    ```javascript
+    // Web API example
+    await fetch('/api/invites', {
+      method: 'POST',
+      body: JSON.stringify({ email: 'user@example.com', role: 'editor' })
+    });
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Review Changes" icon="git-pull-request">
+    Enable pull requests for content approval.
+
+    Review diffs, add comments, and merge directly in the dashboard.
+  </Tab>
+</Tabs>
+
+## Search and Filtering
+
+Locate any document instantly with full-text search and advanced filters. You search by keywords, tags, or dates.
+
+| Filter Type | Description | Example |
+|-------------|-------------|---------|
+| Keyword | Matches titles and content | `authentication` |
+| Tags | Filters by predefined labels | `feature`, `bugfix` |
+| Date Range | Shows recent updates | `>2024-01-01` |
+| Author | Limits to specific contributors | `john.doe@example.com` |
+
+<Callout kind="info">
+  Search indexes update in real-time as you edit content.
+</Callout>
+
+## Customization Options
+
+Adapt your documentation to your brand using theme configurations. Set colors like your brand blue (`#3B82F6`) and custom icons.
+
+<CodeGroup tabs="Basic,Advanced">
+```yaml
+# config.yaml
+theme:
+  primaryColor: "#3B82F6"
+  logo: "/logo.svg"
+```
+```yaml
+# advanced-config.yaml
+theme:
+  primaryColor: "#3B82F6"
+  fontFamily: "Inter, sans-serif"
+  sidebar:
+    collapsed: true
+customCSS: |
+  .doc-header { border-color: #3B82F6; }
+```
+</CodeGroup>
+
+<Expandable title="Advanced Layout Tweaks" default-open="false">
+  Override default components with custom MDX.
+
+  For example, add a custom `<Hero>` banner at the top of your homepage.
+</Expandable>
+
+```mermaid
+graph TD
+    A[Edit Config] --> B[Apply Theme]
+    B --> C[Preview Changes]
+    C --> D[Publish]
+```
+
+These features empower you to build scalable documentation. Start by structuring your first project, then invite your team to collaborate.

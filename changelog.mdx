@@ -1,0 +1,131 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements in Cédric Oloa.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases in Cédric Oloa. You receive new features, performance improvements, and bug fixes to enhance your project documentation management. Review the details below and check the migration notes for upgrades.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for multiple users on documentation pages
+- Introduced version history with diff viewer for tracking changes
+- Integrated search across all project docs with syntax highlighting
+
+## Improvements
+
+- Enhanced page rendering speed by `>30%` for large documentation sites
+- Updated UI components with the brand color `#3B82F6` for better visibility
+
+## Bug Fixes
+
+- Fixed export to PDF failing on pages with embedded images
+- Resolved authentication issues during session timeouts
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added custom themes support, including dark mode toggle
+- Implemented webhook integrations for external notifications
+
+## Bug Fixes
+
+- Corrected table rendering errors in MDX previews
+- Fixed sidebar navigation collapsing unexpectedly on mobile
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation editor with live MDX preview
+- Project organization with spaces and folders
+- Basic authentication via `API_KEY`
+
+## Breaking Changes
+
+- Updated config format from YAML to JSON for better parsing
+
+</Update>
+
+## Migration Guide
+
+Upgrade to the latest version seamlessly. Follow these steps to migrate your Cédric Oloa instance.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+  Export your current configuration and documents.
+
+  ```
+  cedricoloa export --all > backup.json
+  ```
+
+  </Step>
+  <Step title="Update Package" icon="download">
+
+  <CodeGroup tabs="npm,yarn">
+  ````bash
+  npm install cedric-oloa@latest
+  ````
+  ````bash
+  yarn add cedric-oloa@latest
+  ````
+  </CodeGroup>
+
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+
+  Convert your config if upgrading from v0.x.
+
+  <CodeGroup tabs="Old YAML,New JSON">
+  ````yaml
+  # Old config.yaml
+  apiKey: YOUR_API_KEY
+  theme: light
+  ````
+  ````json
+  {
+    "apiKey": "YOUR_API_KEY",
+    "theme": "light"
+  }
+  ````
+  </CodeGroup>
+
+  Restart the service:
+
+  ```
+  cedricoloa restart
+  ```
+
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  For v1.0.0 users, review breaking changes in the config migration above. Test in a staging environment first.
+</Callout>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up Cédric Oloa in minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your documentation space.
+  </Card>
+  <Card title="Customization" icon="palette" href="/configuration">
+    Tailor themes and settings.
+  </Card>
+</Columns>
+
+<Expandable title="Subscribe to Updates" default-open="true">
+  Join the newsletter or watch the GitHub repo for release announcements. You get email notifications for major versions and security patches.
+</Expandable>

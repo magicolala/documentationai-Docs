@@ -1,0 +1,121 @@
+---
+title: Introduction to Cédric Oloa
+description: Welcome to Cédric Oloa's documentation space, a platform designed for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Cédric Oloa provides a centralized space for you to organize, manage, and collaborate on your project documentation. You create structured pages, embed code examples, and use interactive components to make your docs engaging and easy to navigate. This platform supports MDX for rich content, including diagrams, tabs, and steps, ensuring your documentation stays up-to-date and accessible.
+
+With Cédric Oloa, you streamline workflows by integrating navigation cards, versioned changelogs, and customizable themes using the brand color `#3B82F6`.
+
+## Key Features
+
+Discover the core capabilities that make Cédric Oloa your go-to documentation platform.
+
+<Columns cols={3}>
+  <Card title="Interactive Components" icon="components" href="#features">
+    Use components like `<Tabs>`, `<Steps>`, and `<Callout>` to create dynamic docs. Embed code blocks and diagrams seamlessly.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/changelog">
+    Track changes with built-in `<Update>` components and maintain a clear changelog for your documentation releases.
+  </Card>
+  <Card title="Custom Navigation" icon="menu" href="#navigation">
+    Organize content with sidebar navigation, cards, and columns for intuitive browsing.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running with Cédric Oloa in minutes.
+
+<Steps>
+  <Step title="Create Your Space" icon="plus">
+    Sign up at `https://dashboard.example.com` and initialize a new documentation project.
+  </Step>
+  <Step title="Add Your First Page" icon="file-text">
+    Use the editor to create `introduction.mdx`. Start with YAML frontmatter for title and description.
+  </Step>
+  <Step title="Embed Components" icon="puzzle">
+    Insert JSX components like `<Columns>` and `<Card>` for rich layouts.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Preview and deploy your docs live.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="MDX,Markdown">
+  ```mdx
+  ---
+  title: "My Page"
+  description: "Page summary"
+  ---
+
+  ## Hello World
+
+  Welcome to your docs!
+  ```
+  ```markdown
+  # Markdown Fallback
+
+  ## Section
+
+  - List item 1
+  - List item 2
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Always escape special characters like `{API_KEY}` or `<100ms` with backticks in prose to prevent parsing errors.
+</Callout>
+
+## Navigation Guide
+
+Navigate your documentation efficiently using these patterns.
+
+<Tabs>
+  <Tab title="Sidebar" icon="sidebar">
+    Use hierarchical links to pages like `/quickstart`, `/authentication`, and `/changelog`.
+  </Tab>
+  <Tab title="In-Page" icon="anchor">
+    Anchor links with `#section-id` jump to headings. Cards provide quick jumps to subtopics.
+  </Tab>
+</Tabs>
+
+## Brand Guidelines
+
+Follow these guidelines to maintain consistency.
+
+<Columns cols={2}>
+  <Card title="Primary Color" icon="palette" horizontal>
+    Use `#3B82F6` for accents, buttons, and links.
+  </Card>
+  <Card title="Typography" icon="font" horizontal>
+    Headings: Bold sans-serif. Body: Readable 16px base.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Styling" default-open="false">
+  Customize themes via CSS variables. Set `--brand-color: #3B82F6;` in your config.
+
+  ```css
+  :root {
+    --brand-color: #3B82F6;
+    --text-primary: #111827;
+  }
+  ```
+</Expandable>
+
+## Next Steps
+
+<Card title="Quickstart Guide" icon="zap" href="/quickstart">
+  Dive into setup and first project.
+</Card>
+
+<Card title="Authentication" icon="lock" href="/authentication">
+  Secure your documentation space.
+</Card>
+
+<Card title="Changelog" icon="git-commit" href="/changelog">
+  See recent updates.
+</Card>
